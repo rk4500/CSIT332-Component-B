@@ -16,6 +16,28 @@ faster per-core too: it finished ~3.8x faster on ~1.3x the average core count.
 `results.csv` in this submission is the local run's output; the server run is kept as
 `results_remote.csv`, used only for the cross-check below.
 
+## The check worth doing
+
+Averaged each classifier's mean AUC across all 5 folds and all 100 replicates,
+per sample size:
+
+| n_sub | Order, best → worst (mean AUC) |
+|---|---|
+| 50  | logreg .672 → rf .651 → knn .616 → gb .608 → svm .577 → dtree .566 |
+| 100 | logreg .720 → svm .689 → rf .688 → gb .671 → knn .641 → dtree .574 |
+| 200 | svm .764 → logreg .761 → rf .728 → gb .722 → knn .676 → dtree .592 |
+| 500 | svm .790 → logreg .784 → rf .761 → gb .760 → knn .699 → dtree .637 |
+
+logreg and svm are on top and dtree is last at every sample size — the ordering
+never flips as n_sub grows. rf and gb sit mid-table throughout, knn just above
+dtree.
+
+Replicate-to-replicate movement (average std of mean AUC across the six
+classifiers, at each n_sub): **0.130 at n=50 → 0.090 at n=100 → 0.054 at n=200
+→ 0.035 at n=500** — roughly a 3.7x tightening from the smallest to the
+largest sample size. Individual classifiers show the same pattern, e.g. dtree
+0.100 → 0.038, svm 0.176 → 0.035.
+
 ## What surprised us
 
 The spec requires "the same (n_sub, replicate_id) pair must always return the same rows,
