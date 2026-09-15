@@ -40,6 +40,18 @@ largest sample size. Individual classifiers show the same pattern, e.g. dtree
 
 ## What surprised us
 
+logreg and svm beat rf and gb at every sample size tested, up to n=500 — backwards from
+the usual result on tabular data, where gradient boosting and random forests typically
+win. Likely a small-sample effect: the ensembles need more than 500 rows to out-learn a
+lower-variance linear/kernel model. Worth a flag since it's the opposite of the "obvious"
+answer.
+
+Variance and rank don't track each other the way you'd expect. At n=50, `svm` has the
+*highest* std across replicates (0.176) of all six classifiers — not `dtree`, the
+worst-ranked one, whose std (0.100) is actually the *lowest*. So the weakest classifier
+is also the most consistently weak, while `svm` swings wildly replicate to replicate
+despite a middling mean AUC.
+
 The spec requires "the same (n_sub, replicate_id) pair must always return the same rows,
 on any machine, every time it is run." We tested this literally by running the identical
 script on two different machines (different CPUs, different core counts, different
