@@ -1,78 +1,55 @@
-# Component B — submission note
+# Component B — submission note (Week 2: truth arm)
 
 ## Runtime
 
-Ran the full grid (4 sample sizes x 100 replicates x 6 classifiers x 5 folds = 12,000 rows)
-on two machines in parallel, to cross-check both speed and correctness:
+Ran the full experiment (4 sample sizes x 100 replicates x 6 classifiers x 5 folds = 12,000 rows,
+plus the truth arm and the abundant-data fits) on the college server only:
 
-| Machine | Wall time | Cores used (avg) | sklearn / numpy / scipy |
+| Machine | Wall time | CPU time | sklearn / python |
 |---|---|---|---|
-| Local (i5-13500H laptop, 12 physical / 16 logical threads) | 18m 31s | ~8.1 of 16 threads | 1.9.1 / 2.5.3 / 1.18.1 |
-| College server (32-core, `ml@` account) | ~4m 55s | ~10.7 of 32 (within the server's 1/3-core policy) | 1.7.2 / (conda base env) / 1.16.3 |
+| College server (32-core, `ml@` account, capped at 10 threads) | 7m 20s | 32m 39s (~4.5 cores avg) | 1.7.2 / `/opt/anaconda3` |
 
-Neither run explicitly parallelizes — both speedups come from numpy/scikit-learn's own
-BLAS/OpenMP threading kicking in automatically. The server's cores are evidently
-faster per-core too: it finished ~3.8x faster on ~1.3x the average core count.
-`results.csv` in this submission is the local run's output; the server run is kept as
-`results_remote.csv`, used only for the cross-check below.
-
-## The check worth doing
-
-Averaged each classifier's mean AUC across all 5 folds and all 100 replicates,
-per sample size:
-
-| n_sub | Order, best → worst (mean AUC) |
-|---|---|
-| 50  | logreg .672 → rf .651 → knn .616 → gb .608 → svm .577 → dtree .566 |
-| 100 | logreg .720 → svm .689 → rf .688 → gb .671 → knn .641 → dtree .574 |
-| 200 | svm .764 → logreg .761 → rf .728 → gb .722 → knn .676 → dtree .592 |
-| 500 | svm .790 → logreg .784 → rf .761 → gb .760 → knn .699 → dtree .637 |
-
-logreg and svm are on top and dtree is last at every sample size — the ordering
-never flips as n_sub grows. rf and gb sit mid-table throughout, knn just above
-dtree.
-
-Replicate-to-replicate movement (average std of mean AUC across the six
-classifiers, at each n_sub): **0.130 at n=50 → 0.090 at n=100 → 0.054 at n=200
-→ 0.035 at n=500** — roughly a 3.7x tightening from the smallest to the
-largest sample size. Individual classifiers show the same pattern, e.g. dtree
-0.100 → 0.038, svm 0.176 → 0.035.
+No explicit parallelism; the speedup is numpy/scikit-learn's own threading. The study arm and
+truth arm share one set of fits: each fold fit is scored on its held-out fold (`results.csv`) and,
+for replicates 1-50, on the frozen test set (`truth.csv`). `results.csv` is re-run from the pool
+only; the Week 1 version is kept as `week1_archive/results_week1.csv`.
 
 ## What surprised us
 
-logreg and svm beat rf and gb at every sample size tested, up to n=500 — backwards from
-the usual result on tabular data, where gradient boosting and random forests typically
-win. Likely a small-sample effect: the ensembles need more than 500 rows to out-learn a
-lower-variance linear/kernel model. Worth a flag since it's the opposite of the "obvious"
-answer.
+The best classifier changes with sample size, and it is not the one that is best with abundant data:
 
-Variance and rank don't track each other the way you'd expect. At n=50, `svm` has the
-*highest* std across replicates (0.176) of all six classifiers — not `dtree`, the
-worst-ranked one, whose std (0.100) is actually the *lowest*. So the weakest classifier
-is also the most consistently weak, while `svm` swings wildly replicate to replicate
-despite a middling mean AUC.
+| n_sub | logreg | knn | dtree | svm | rf | gb | best |
+|---|---|---|---|---|---|---|---|
+| 50 | 0.688 | 0.631 | 0.560 | 0.612 | 0.657 | 0.630 | logreg |
+| 100 | 0.727 | 0.662 | 0.572 | 0.723 | 0.693 | 0.680 | logreg |
+| 200 | 0.757 | 0.677 | 0.595 | 0.756 | 0.724 | 0.724 | logreg (svm within 0.001) |
+| 500 | 0.774 | 0.694 | 0.627 | 0.786 | 0.750 | 0.762 | svm |
+| asymptotic | 0.787 | 0.744 | 0.734 | 0.823 | 0.813 | 0.839 | gb |
 
-The spec requires "the same (n_sub, replicate_id) pair must always return the same rows,
-on any machine, every time it is run." We tested this literally by running the identical
-script on two different machines (different CPUs, different core counts, different
-library versions) and diffing the two 12,000-row outputs.
+`gb` is the strongest model on this data once there is enough of it, but at n=50 it ranks only 4th
+of 6 (0.630), behind logreg, rf and knn. At n=200 logreg and svm are separated by 0.001, so the
+winner there is effectively a tie.
 
-**5 of 6 classifiers were bit-for-bit identical across machines** (logreg, knn, dtree,
-svm, rf — 2000/2000 rows matching exactly). `HistGradientBoostingClassifier` (`gb`) was
-not: 494 of its 2000 rows differed, by up to 0.086 AUC on a single fold. This wasn't
-expected going in — `random_state=0` is fixed, so naively all six should reproduce
-identically anywhere. The cause is `gb`'s histogram-building step, which sums gradients
-across threads; floating-point addition isn't associative, so a different thread count
-(and, here, a different sklearn version — 1.7.2 vs 1.9.1) changes the summation order
-and therefore the least-significant bits of the result, sometimes enough to move a
-fold's AUC by several hundredths. The other five classifiers don't have this
-threaded-reduction step in their fit path, so `random_state` alone pins them exactly.
+Stability of the abundant-data row (10 fits on random 90% subsets of the pool, tested on the frozen
+set; std uses ddof=1). Reported as they came out, nothing adjusted:
+
+| classifier | std | range |
+|---|---|---|
+| logreg | 0.0004 | 0.0011 |
+| knn | 0.0018 | 0.0057 |
+| dtree | 0.0039 | 0.0103 |
+| svm | 0.0010 | 0.0031 |
+| rf | 0.0019 | 0.0058 |
+| gb | 0.0027 | 0.0101 |
+
+Against the 0.005 threshold, all six pass on standard deviation; knn, dtree, rf and gb fail on range.
 
 ## Edge cases handled
 
-- Stratified sampling (not just stratified k-fold) so every (n_sub, replicate_id) draw
-  keeps ~19.93% positives (the dataset's true prevalence), even at n_sub=50 (10 positive
-  rows) — avoids a fold with zero positives, which would break AUC.
-- Seed is derived from `(n_sub, replicate_id)` via `numpy.random.SeedSequence`, not a
-  single top-level seed, so any machine reproduces the same sample for the same pair
-  regardless of run order.
+- Stratified 70/30 split (`random_state=332`) into a 14,000-row pool and a 6,000-row frozen test
+  set, prevalence 0.1993 in both. Row assignment is saved in `split_indices.csv`, so the partition
+  can be reproduced exactly.
+- Samples are drawn only from the pool, with the same `(n_sub, replicate_id)` seeds as Week 1, and
+  stratified so every draw keeps ~19.93% positives even at n_sub=50.
+- Truth uses replicates 1-50 only (`results.csv` keeps all 100), training on exactly the same
+  four-fifths of each sample as the study arm.

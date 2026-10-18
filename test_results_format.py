@@ -3,11 +3,11 @@
 # dependencies = ["pandas"]
 # ///
 """
-Validator for results.csv — checks it matches the shared format spec
-(Week 1 instructions) and the Component B grid. Not part of the pipeline;
-run by hand when you want a compliance report.
+Validator for results.csv and truth.csv — checks them against the shared
+format specs (Week 1 / Week 2 instructions) and the Component B grid. Not part
+of the pipeline; run by hand when you want a compliance report.
 
-Run: uv run test_results_format.py [path/to/results.csv]
+Run: uv run test_results_format.py [path/to/results.csv] [path/to/truth.csv]
 """
 import sys
 
@@ -76,5 +76,43 @@ def check(path: str) -> None:
     print(f"PASS — {path} matches the required results.csv format ({len(df)} rows).")
 
 
+EXPECTED_TRUTH_COLUMNS = ["dataset_id", "classifier_id", "n_sub", "true_auc"]
+
+
+def check_truth(path: str) -> None:
+    df = pd.read_csv(path, dtype={"n_sub": str})
+    failures = []
+
+    if list(df.columns) != EXPECTED_TRUTH_COLUMNS:
+        failures.append(f"columns are {list(df.columns)}, expected {EXPECTED_TRUTH_COLUMNS}")
+    if df.isna().any().any():
+        failures.append("truth.csv contains missing values")
+    if not df["true_auc"].between(0, 1).all():
+        failures.append("some true_auc values fall outside [0, 1]")
+    if (df["dataset_id"] != "synthetic_pilot").any():
+        failures.append("dataset_id must be 'synthetic_pilot' throughout")
+
+    expected_n_sub = {str(n) for n in EXPECTED_N_SUB} | {"asymptotic"}
+    if set(df["n_sub"].unique()) != expected_n_sub:
+        failures.append(f"n_sub values are {sorted(df['n_sub'].unique())}, expected {sorted(expected_n_sub)}")
+    if set(df["classifier_id"].unique()) != EXPECTED_CLASSIFIERS:
+        failures.append(f"classifier_id values are {sorted(df['classifier_id'].unique())}, expected {sorted(EXPECTED_CLASSIFIERS)}")
+
+    if df.duplicated(["classifier_id", "n_sub"]).any():
+        failures.append("duplicate (classifier_id, n_sub) rows")
+    expected_rows = len(EXPECTED_CLASSIFIERS) * len(expected_n_sub)
+    if len(df) != expected_rows:
+        failures.append(f"{len(df)} rows total, expected {expected_rows}")
+
+    if failures:
+        print(f"FAIL — {len(failures)} problem(s):")
+        for msg in failures:
+            print(f"  - {msg}")
+        sys.exit(1)
+
+    print(f"PASS — {path} matches the required truth.csv format ({len(df)} rows).")
+
+
 if __name__ == "__main__":
     check(sys.argv[1] if len(sys.argv) > 1 else "results.csv")
+    check_truth(sys.argv[2] if len(sys.argv) > 2 else "truth.csv")
