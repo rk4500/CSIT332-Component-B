@@ -1,0 +1,9 @@
+# Exact versions verified on nano (Ubuntu 24.04.3 LTS, x86_64, Intel Xeon w5-2465X)
+# Python 3.11.16 (/mnt/ssd/ml/.conda/envs/grp5)
+numpy==2.4.6
+pandas==3.0.6
+scikit-learn==1.9.1
+scipy==1.17.1
+joblib==1.6.0
+threadpoolctl==3.8.0
+openml==0.15.1
