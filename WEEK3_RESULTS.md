@@ -18,7 +18,7 @@ Running `build_results.py --dataset-id synthetic_pilot --n-sub 50 --skip-asympto
 
 ## 2. Comparison with Week 2 Results & Explanation of Changes
 
-Comparing Week 2 ([`week2_archive/truth.csv`](week2_archive/truth.csv)) against Week 3 ([`truth_synthetic_pilot.csv`](truth_synthetic_pilot.csv)) on `synthetic_pilot.csv` shows the exact impact of the Week 3 specification updates:
+Comparing Week 2 ([`archive/week2/truth.csv`](archive/week2/truth.csv)) against Week 3 ([`results/synthetic_pilot/truth_synthetic_pilot.csv`](results/synthetic_pilot/truth_synthetic_pilot.csv)) on `data/synthetic_pilot.csv` shows the exact impact of the Week 3 specification updates:
 
 ### Truth-Arm AUC: Week 2 vs. Week 3 (`synthetic_pilot`)
 
@@ -75,7 +75,7 @@ Comparing Week 2 ([`week2_archive/truth.csv`](week2_archive/truth.csv)) against 
 
 ---
 
-## 3. Task 2 — Synthetic Pilot Validation (`truth_synthetic_pilot.csv` vs. `reference_truth_v2.csv`)
+## 3. Task 2 — Synthetic Pilot Validation ([`truth_synthetic_pilot.csv`](results/synthetic_pilot/truth_synthetic_pilot.csv) vs. [`reference_truth_v2.csv`](data/reference_truth_v2.csv))
 
 | n_sub | Classifier | Ours | Reference | Diff (Ours − Ref) | \|Diff\| |
 |---:|---|---:|---:|---:|---:|
@@ -123,7 +123,7 @@ Comparing Week 2 ([`week2_archive/truth.csv`](week2_archive/truth.csv)) against 
 | asymptotic | `svm` | 0.823416 | 0.816571 | +0.006845 | 0.006845 |
 
 - **Largest absolute difference:** `0.021721` at `(n_sub=100, knn)` (`0.645388` vs. `0.667109`).
-- **Diagnostic on `n_sub=100`:** All 36 cells at `n_sub ∈ {50, 200, 500, 1000, 2000}` and `asymptotic` agree within `<= 0.008175`, and the classifier ranking at every sample size — including `n_sub=100` (`logreg > svm > rf > gb > knn > dtree`) — matches `reference_truth_v2.csv`. The `n=100` offset reflects three finite-sample variance effects stacking in the same direction: (1) our `seed=332` frozen test set (`split_indices.csv`) is slightly harder than the 14,000-row pool (5-fold CV `logreg` AUC `0.7880` on test vs. `0.8007` on pool), (2) replicates `1..50` drew slightly harder 100-row samples (`rep 51..100` gave `logreg = 0.7307 ± 0.0026` vs. `0.7165 ± 0.0044`, and 200 replicates gave `knn = 0.6503 ± 0.0018`), and (3) the reference run itself had a high `knn` draw at `n=100` (`0.627 → 0.667 → 0.678`).
+- **Diagnostic on `n_sub=100`:** All 36 cells at `n_sub ∈ {50, 200, 500, 1000, 2000}` and `asymptotic` agree within `<= 0.008175`, and the classifier ranking at every sample size — including `n_sub=100` (`logreg > svm > rf > gb > knn > dtree`) — matches `data/reference_truth_v2.csv`. The `n=100` offset reflects three finite-sample variance effects stacking in the same direction: (1) our `seed=332` frozen test set (`data/split_indices.csv`) is slightly harder than the 14,000-row pool (5-fold CV `logreg` AUC `0.7880` on test vs. `0.8007` on pool), (2) replicates `1..50` drew slightly harder 100-row samples (`rep 51..100` gave `logreg = 0.7307 ± 0.0026` vs. `0.7165 ± 0.0044`, and 200 replicates gave `knn = 0.6503 ± 0.0018`), and (3) the reference run itself had a high `knn` draw at `n=100` (`0.627 → 0.667 → 0.678`).
 
 ---
 

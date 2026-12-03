@@ -198,6 +198,11 @@ def compare_with_reference(truth_df: pd.DataFrame, ref_path: Path) -> tuple[floa
     return max_diff, failures
 
 
+def default_csv_path(dataset_id: str, filename: str) -> Path:
+    nested = Path("results") / dataset_id / filename
+    return nested if nested.exists() else Path(filename)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Validate Component B Week 3 output files.")
     parser.add_argument("--dataset-id", required=True)
@@ -208,9 +213,9 @@ def main() -> None:
     parser.add_argument("--reference-truth", default=None)
     args = parser.parse_args()
 
-    res_path = Path(args.results or f"results_{args.dataset_id}.csv")
-    truth_path = Path(args.truth or f"truth_{args.dataset_id}.csv")
-    stab_path = Path(args.stability or f"stability_{args.dataset_id}.csv")
+    res_path = Path(args.results) if args.results else default_csv_path(args.dataset_id, f"results_{args.dataset_id}.csv")
+    truth_path = Path(args.truth) if args.truth else default_csv_path(args.dataset_id, f"truth_{args.dataset_id}.csv")
+    stab_path = Path(args.stability) if args.stability else default_csv_path(args.dataset_id, f"stability_{args.dataset_id}.csv")
 
     skipped = set(args.skipped_n_sub)
     surviving = [n for n in ALL_N_SUB if n not in skipped]

@@ -52,14 +52,31 @@ Applied machine learning papers routinely compare a handful of classifiers on a 
 
 ## Repository Structure
 
-- [`build_results.py`](build_results.py) — Week 3 experiment runner (study arm, truth arm, asymptotic stability)
-- [`test_results_format.py`](test_results_format.py) — format, schema, repeat-1 reuse, and reference-truth validator
-- [`requirements.txt`](requirements.txt) — exact pinned dependency versions
-- [`WEEK3_RESULTS.md`](WEEK3_RESULTS.md) — Week 3 findings, Week 2 vs. Week 3 comparison, synthetic validation, MD5 audit, and per-dataset results
-- [`NOTES.md`](NOTES.md) — Week 2 submission notes (preserved)
-- `results_<dataset_id>.csv`, `truth_<dataset_id>.csv`, `stability_<dataset_id>.csv` — Week 3 outputs for `synthetic_pilot` and seven real datasets (`adult`, `bank_marketing`, `covertype`, `credit_default`, `diabetes130`, `kick`, `magic_gamma`)
-- [`synthetic_pilot.csv`](synthetic_pilot.csv), [`split_indices.csv`](split_indices.csv), [`reference_truth_v2.csv`](reference_truth_v2.csv) — pilot dataset, frozen split, and LMS reference truth
-- `week1_archive/`, `week2_archive/` — archived Week 1 and Week 2 outputs
+```text
+Component_B_Project/
+├── build_results.py          # Week 3 experiment runner (study arm, truth arm, stability)
+├── test_results_format.py    # Schema, repeat-1 reuse, and reference-truth validator
+├── requirements.txt          # Exact pinned dependency versions
+├── WEEK3_RESULTS.md          # Week 3 findings, Week 2 vs. Week 3 comparison, MD5 audit
+├── NOTES.md                  # Week 2 submission notes (preserved)
+├── data/                     # Pilot dataset, frozen split, and LMS reference truth
+│   ├── synthetic_pilot.csv
+│   ├── split_indices.csv
+│   └── reference_truth_v2.csv
+├── results/<dataset_id>/     # Per-dataset results_*, truth_*, and stability_* CSVs
+│   ├── adult/
+│   ├── bank_marketing/
+│   ├── covertype/
+│   ├── credit_default/
+│   ├── diabetes130/
+│   ├── kick/
+│   ├── magic_gamma/
+│   └── synthetic_pilot/
+├── docs/                     # Weekly assignment specifications (.docx)
+└── archive/                  # Archived Week 1 and Week 2 outputs
+    ├── week1/
+    └── week2/
+```
 
 ## Usage
 
@@ -75,12 +92,12 @@ Run an experiment and validate the generated files:
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
 python build_results.py \
   --dataset-id synthetic_pilot \
-  --data-csv synthetic_pilot.csv \
-  --split-file split_indices.csv \
-  --out-dir . \
+  --data-csv data/synthetic_pilot.csv \
+  --split-file data/split_indices.csv \
+  --out-dir results/synthetic_pilot \
   --n-jobs 10
 
 python test_results_format.py \
   --dataset-id synthetic_pilot \
-  --reference-truth reference_truth_v2.csv
+  --reference-truth data/reference_truth_v2.csv
 ```
