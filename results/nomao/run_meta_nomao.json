@@ -1,0 +1,96 @@
+{
+  "dataset_id": "nomao",
+  "elapsed_seconds": 502.83,
+  "n_jobs": 10,
+  "os": "Linux-6.14.0-24-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "python": "3.11.16",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "data_csv": "/mnt/ssd/ml/group5/external_repos/group1/data/nomao_clean.csv",
+  "split_file": "/mnt/ssd/ml/group5/external_repos/committed_splits/group1/nomao_split.json",
+  "actual_md5": "a24ac9c22d1e7f5dce7593339e8f9d54",
+  "expected_md5": "a24ac9c22d1e7f5dce7593339e8f9d54",
+  "md5_match": true,
+  "n_rows": 34465,
+  "n_features": 145,
+  "n_pool": 24125,
+  "n_test": 10340,
+  "n_test_eval": 10000,
+  "test_cap_seed": 332,
+  "pool_prevalence": 0.285637,
+  "n_asym": 20000,
+  "surviving_n_sub": [
+    50,
+    100,
+    200,
+    500,
+    1000,
+    2000
+  ],
+  "skipped_cells": [],
+  "results_rows": 81600,
+  "best_by_size": [
+    {
+      "n_sub": "50",
+      "best": "rf",
+      "best_auc": 0.948908,
+      "runner_up": "logreg",
+      "runner_up_auc": 0.918156,
+      "gap": 0.030752
+    },
+    {
+      "n_sub": "100",
+      "best": "rf",
+      "best_auc": 0.961956,
+      "runner_up": "gb",
+      "runner_up_auc": 0.949328,
+      "gap": 0.012628
+    },
+    {
+      "n_sub": "200",
+      "best": "rf",
+      "best_auc": 0.970718,
+      "runner_up": "gb",
+      "runner_up_auc": 0.966224,
+      "gap": 0.004494
+    },
+    {
+      "n_sub": "500",
+      "best": "rf",
+      "best_auc": 0.978424,
+      "runner_up": "gb",
+      "runner_up_auc": 0.978139,
+      "gap": 0.000285
+    },
+    {
+      "n_sub": "1000",
+      "best": "gb",
+      "best_auc": 0.982555,
+      "runner_up": "rf",
+      "runner_up_auc": 0.981866,
+      "gap": 0.000689
+    },
+    {
+      "n_sub": "2000",
+      "best": "gb",
+      "best_auc": 0.986198,
+      "runner_up": "rf",
+      "runner_up_auc": 0.985076,
+      "gap": 0.001122
+    },
+    {
+      "n_sub": "asymptotic",
+      "best": "gb",
+      "best_auc": 0.993843,
+      "runner_up": "rf",
+      "runner_up_auc": 0.993345,
+      "gap": 0.000498
+    }
+  ]
+}
