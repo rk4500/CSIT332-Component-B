@@ -1,0 +1,96 @@
+{
+  "dataset_id": "bank_marketing",
+  "elapsed_seconds": 385.31,
+  "n_jobs": 9,
+  "os": "Linux-6.14.0-24-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "python": "3.11.16",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "data_csv": "external_repos/group1/data/bank_marketing_clean.csv",
+  "split_file": "committed_splits/group1/bank_marketing_split.json",
+  "actual_md5": "5ab568a561c5e2779276de39052d27f1",
+  "expected_md5": "5ab568a561c5e2779276de39052d27f1",
+  "md5_match": true,
+  "n_rows": 45211,
+  "n_features": 39,
+  "n_pool": 31647,
+  "n_test": 13564,
+  "n_test_eval": 10000,
+  "test_cap_seed": 332,
+  "pool_prevalence": 0.116978,
+  "n_asym": 20000,
+  "surviving_n_sub": [
+    50,
+    100,
+    200,
+    500,
+    1000,
+    2000
+  ],
+  "skipped_cells": [],
+  "results_rows": 81600,
+  "best_by_size": [
+    {
+      "n_sub": "50",
+      "best": "svm",
+      "best_auc": 0.637846,
+      "runner_up": "rf",
+      "runner_up_auc": 0.626152,
+      "gap": 0.011694
+    },
+    {
+      "n_sub": "100",
+      "best": "svm",
+      "best_auc": 0.661327,
+      "runner_up": "rf",
+      "runner_up_auc": 0.655644,
+      "gap": 0.005684
+    },
+    {
+      "n_sub": "200",
+      "best": "rf",
+      "best_auc": 0.685834,
+      "runner_up": "svm",
+      "runner_up_auc": 0.679724,
+      "gap": 0.00611
+    },
+    {
+      "n_sub": "500",
+      "best": "rf",
+      "best_auc": 0.712825,
+      "runner_up": "svm",
+      "runner_up_auc": 0.698218,
+      "gap": 0.014607
+    },
+    {
+      "n_sub": "1000",
+      "best": "rf",
+      "best_auc": 0.728197,
+      "runner_up": "logreg",
+      "runner_up_auc": 0.709775,
+      "gap": 0.018422
+    },
+    {
+      "n_sub": "2000",
+      "best": "rf",
+      "best_auc": 0.74355,
+      "runner_up": "logreg",
+      "runner_up_auc": 0.738884,
+      "gap": 0.004667
+    },
+    {
+      "n_sub": "asymptotic",
+      "best": "gb",
+      "best_auc": 0.790148,
+      "runner_up": "rf",
+      "runner_up_auc": 0.775426,
+      "gap": 0.014722
+    }
+  ]
+}

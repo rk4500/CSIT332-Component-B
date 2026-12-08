@@ -1,0 +1,96 @@
+{
+  "dataset_id": "diabetes130",
+  "elapsed_seconds": 752.72,
+  "n_jobs": 9,
+  "os": "Linux-6.14.0-24-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "python": "3.11.16",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "data_csv": "external_repos/group1/data/diabetes130_clean.csv",
+  "split_file": "committed_splits/group1/diabetes130_split.json",
+  "actual_md5": "e0f71e4adcaa10f0af65d1413e2e06f9",
+  "expected_md5": "e0f71e4adcaa10f0af65d1413e2e06f9",
+  "md5_match": true,
+  "n_rows": 101766,
+  "n_features": 133,
+  "n_pool": 71236,
+  "n_test": 30530,
+  "n_test_eval": 10000,
+  "test_cap_seed": 332,
+  "pool_prevalence": 0.111601,
+  "n_asym": 20000,
+  "surviving_n_sub": [
+    50,
+    100,
+    200,
+    500,
+    1000,
+    2000
+  ],
+  "skipped_cells": [],
+  "results_rows": 81600,
+  "best_by_size": [
+    {
+      "n_sub": "50",
+      "best": "svm",
+      "best_auc": 0.536824,
+      "runner_up": "rf",
+      "runner_up_auc": 0.530983,
+      "gap": 0.005841
+    },
+    {
+      "n_sub": "100",
+      "best": "rf",
+      "best_auc": 0.549716,
+      "runner_up": "svm",
+      "runner_up_auc": 0.548748,
+      "gap": 0.000968
+    },
+    {
+      "n_sub": "200",
+      "best": "rf",
+      "best_auc": 0.558606,
+      "runner_up": "svm",
+      "runner_up_auc": 0.554709,
+      "gap": 0.003897
+    },
+    {
+      "n_sub": "500",
+      "best": "rf",
+      "best_auc": 0.580084,
+      "runner_up": "svm",
+      "runner_up_auc": 0.573288,
+      "gap": 0.006796
+    },
+    {
+      "n_sub": "1000",
+      "best": "rf",
+      "best_auc": 0.591239,
+      "runner_up": "svm",
+      "runner_up_auc": 0.57922,
+      "gap": 0.012019
+    },
+    {
+      "n_sub": "2000",
+      "best": "rf",
+      "best_auc": 0.60517,
+      "runner_up": "logreg",
+      "runner_up_auc": 0.603107,
+      "gap": 0.002062
+    },
+    {
+      "n_sub": "asymptotic",
+      "best": "gb",
+      "best_auc": 0.671287,
+      "runner_up": "logreg",
+      "runner_up_auc": 0.671074,
+      "gap": 0.000213
+    }
+  ]
+}

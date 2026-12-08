@@ -23,7 +23,7 @@ Applied machine learning papers routinely compare a handful of classifiers on a 
 - **Component C (Groups 2 & 4):** Computes winner-correct rates, optimism, Kendall's $\tau$, and statistical power (paired $t$-test vs. Nadeau–Bengio corrected $t$-test) from Component B's outputs to build the sample-size calculator.
 - **Component D (Groups 3 & 8):** Audits 150 published ML papers under Codebook v2 so real-world claims can be mapped onto the calculator.
 
-## Week 3 Pipeline Design
+## Pipeline Design (fixed since Week 3)
 
 1. **Six fixed classifiers (per-fold scaling):** Every classifier is wrapped in a `sklearn.pipeline.Pipeline` with `StandardScaler()` fitted strictly inside each training fold:
    - `logreg` — `LogisticRegression(C=1.0, max_iter=1000, random_state=0)`
@@ -50,54 +50,120 @@ Applied machine learning papers routinely compare a handful of classifiers on a 
 - **Python:** `3.11.16`
 - **Pinned libraries:** See [`requirements.txt`](requirements.txt)
 
+
+## Datasets
+
+Thirteen real datasets from Component A plus the synthetic pilot. Every dataset is defined in one row of [`datasets.csv`](datasets.csv): the preparing group, the command that rebuilds it, where the clean CSV and the committed split are, the MD5 from that group's `manifest.csv`, the prevalence, and the sample sizes skipped because they would hold fewer than 5 positives.
+
+| dataset_id | Prepared by | Prevalence | Skipped n_sub |
+|---|---|---:|---|
+| `magic_gamma` | Group 7 | 0.352 | — |
+| `credit_default` | Group 7 | 0.221 | — |
+| `online_shoppers` | Group 7 | 0.155 | — |
+| `adult` | Group 1 | 0.239 | — |
+| `bank_marketing` | Group 1 | 0.117 | — |
+| `covertype` | Group 1 | 0.488 | — |
+| `diabetes130` | Group 1 | 0.112 | — |
+| `kick` | Group 1 | 0.123 | — |
+| `porto_seguro` | Group 1 | 0.036 | 50, 100 |
+| `aps_failure` | Group 1 | 0.018 | 50, 100, 200 |
+| `miniboone` | Group 1 | 0.282 | — |
+| `nomao` | Group 1 | 0.286 | — |
+| `higgs` | Group 1 | 0.470 | — |
+| `synthetic_pilot` | course (in `data/`) | 0.199 | — |
+
+Component A repositories, pinned to the commits whose manifests were checked:
+
+- Group 1: <https://github.com/LIMOUS007/CSIT332_project_group1> @ `290cf2a`
+- Group 7: <https://github.com/ibrahgraphix/csit332_project_group1> @ `e08f218`
+
+The clean CSVs are not stored here (some are hundreds of MB); `run_dataset.sh` clones the Component A repository and rebuilds them.
+
+## Reproducing from a Fresh Clone
+
+```bash
+git clone https://github.com/rk4500/CSIT332-Component-B.git
+cd CSIT332-Component-B
+conda create -n compb python=3.11 -y && conda activate compb
+pip install -r requirements.txt
+```
+
+Then one command per dataset. Each one (1) clones the Component A repo into `external/` and checks out the pinned commit, (2) runs that group's preparation script, (3) checks the clean CSV's MD5 against the group's manifest and the regenerated split against the committed one (`audit/input_audit_<id>.json`), (4) runs `build_results.py` into `results/<id>/`, (5) validates the output with `test_results_format.py`.
+
+```bash
+./run_dataset.sh synthetic_pilot
+./run_dataset.sh magic_gamma
+./run_dataset.sh credit_default
+./run_dataset.sh online_shoppers
+./run_dataset.sh adult
+./run_dataset.sh bank_marketing
+./run_dataset.sh covertype
+./run_dataset.sh diabetes130
+./run_dataset.sh kick
+./run_dataset.sh porto_seguro
+./run_dataset.sh aps_failure
+./run_dataset.sh miniboone
+./run_dataset.sh nomao
+./run_dataset.sh higgs
+```
+
+Settings are environment variables: `PYTHON` (interpreter, default `python`), `N_JOBS` (replicate workers, default 10), `EXTERNAL_DIR` (where Component A repos go, default `./external`), `STAGES` (any of `prep verify run`, default all three), `FORCE_PREP=1` (rebuild the clean CSV even if present). Group 1's scripts download from OpenML; the `openml` package caches the files after the first run.
+
+After all datasets have run, the cross-dataset table (best classifier per sample size):
+
+```bash
+python scripts/best_classifier_table.py   # -> analysis/best_classifier_table.md, analysis/best_classifier_by_size.csv
+```
+
+`scripts/run_week4_batch.sh` is the batch driver used on the server for Week 4 (prep of six datasets in parallel, then the pipeline three at a time).
+
+### Note on Group 1's MD5s
+
+Group 1 produced `manifest.csv` on Windows, where the CSVs are written with CRLF line endings; on Linux the same scripts write LF. The regenerated file therefore has a different raw MD5, but converting every LF to CRLF reproduces the manifest MD5 exactly. `scripts/verify_input.py` applies this rule only to Group 1 datasets (`md5_rule = crlf` in `datasets.csv`) and only when the file has no CR of its own. All ten Group 1 datasets and all three Group 7 datasets match (see `audit/`).
+
+## Run Times
+
+All runs on the college server `nano`: 32-core Intel Xeon w5-2465X, Ubuntu 24.04.3 LTS, Python 3.11.16, packages exactly as in `requirements.txt`. "Run" is `elapsed_seconds` from `results/<id>/run_meta_<id>.json` (pipeline only, all sample sizes, three protocols, truth arm, 10 asymptotic fits). Runs shared the machine: Week 3 ran two datasets at once with `n_jobs=9` each; Week 4 ran three at once with `n_jobs=10` each, so a dataset run alone would be somewhat faster. "Prep" is Component A's preparation script on the same machine (OpenML download included where the `openml` cache was cold).
+
+| dataset_id | Rows | Features | n_jobs | Concurrent runs | Prep (s) | Run (s) | Week |
+|---|---:|---:|---:|---:|---:|---:|---|
+| `synthetic_pilot` | 20,000 | 10 | 18 | — | — | 171 | 3 |
+| `magic_gamma` | 19,020 | 10 | 9 | 2 | — | 257 | 3 |
+| `credit_default` | 30,000 | 30 | 9 | 2 | — | 394 | 3 |
+| `bank_marketing` | 45,211 | 39 | 9 | 2 | — | 385 | 3 |
+| `adult` | 48,842 | 96 | 9 | 2 | — | 470 | 3 |
+| `covertype` | 581,012 | 54 | 9 | 2 | — | 459 | 3 |
+| `diabetes130` | 101,766 | 133 | 9 | 2 | — | 753 | 3 |
+| `kick` | 72,983 | 180 | 9 | 2 | — | 797 | 3 |
+| `online_shoppers` | 12,330 | 67 | 10 | 3 | 2 | 372 | 4 |
+| `nomao` | 34,465 | 145 | 10 | 3 | 12 | 503 | 4 |
+| `aps_failure` | 76,000 | 159 | 10 | 3 | 31 | 398 | 4 |
+| `miniboone` | 129,596 | 50 | 10 | 3 | 41 | 499 | 4 |
+| `higgs` | 1,000,000 | 28 | 10 | 3 | 76 | 494 | 4 |
+| `porto_seguro` | 595,212 | 119 | 10 | 3 | 108 | 465 | 4 |
+
+Week 3 prep times were not recorded. The per-dataset run times sum to about 1.8 hours; the six Week 4 datasets finished in 18 minutes end to end (12:23:58 to 12:42:03 IST, 8 December 2026).
+
 ## Repository Structure
 
 ```text
 Component_B_Project/
-├── build_results.py          # Week 3 experiment runner (study arm, truth arm, stability)
-├── test_results_format.py    # Schema, repeat-1 reuse, and reference-truth validator
-├── requirements.txt          # Exact pinned dependency versions
-├── WEEK3_RESULTS.md          # Week 3 findings, Week 2 vs. Week 3 comparison, MD5 audit
+├── build_results.py          # experiment runner (study arm, truth arm, stability) — unchanged since Week 3
+├── test_results_format.py    # schema, repeat-1 reuse, and reference-truth validator
+├── run_dataset.sh            # one command per dataset: prep -> verify -> run -> validate
+├── datasets.csv              # registry of all 14 datasets (source, prep command, split, manifest MD5, skips)
+├── requirements.txt          # exact pinned dependency versions
+├── scripts/
+│   ├── verify_input.py           # MD5 vs manifest + regenerated vs committed split
+│   ├── best_classifier_table.py  # Week 4 Task 2 cross-dataset table
+│   └── run_week4_batch.sh        # server batch used for Week 4
+├── results/<dataset_id>/     # results_*, truth_*, stability_* CSVs + run_meta_*.json (machine, versions, time)
+├── audit/                    # input_audit_<id>.json: MD5 and split check per dataset
+├── analysis/                 # best_classifier_table.md / best_classifier_by_size.csv
+├── WEEK3_RESULTS.md          # Week 3 findings
+├── WEEK4_RESULTS.md          # Week 4 findings: MD5 audit, best classifier by size, crossover count
 ├── NOTES.md                  # Week 2 submission notes (preserved)
-├── data/                     # Pilot dataset, frozen split, and LMS reference truth
-│   ├── synthetic_pilot.csv
-│   ├── split_indices.csv
-│   └── reference_truth_v2.csv
-├── results/<dataset_id>/     # Per-dataset results_*, truth_*, and stability_* CSVs
-│   ├── adult/
-│   ├── bank_marketing/
-│   ├── covertype/
-│   ├── credit_default/
-│   ├── diabetes130/
-│   ├── kick/
-│   ├── magic_gamma/
-│   └── synthetic_pilot/
-├── docs/                     # Weekly assignment specifications (.docx)
-└── archive/                  # Archived Week 1 and Week 2 outputs
-    ├── week1/
-    └── week2/
-```
-
-## Usage
-
-Install dependencies in a Python 3.11 environment:
-
-```bash
-pip install -r requirements.txt
-```
-
-Run an experiment and validate the generated files:
-
-```bash
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
-python build_results.py \
-  --dataset-id synthetic_pilot \
-  --data-csv data/synthetic_pilot.csv \
-  --split-file data/split_indices.csv \
-  --out-dir results/synthetic_pilot \
-  --n-jobs 10
-
-python test_results_format.py \
-  --dataset-id synthetic_pilot \
-  --reference-truth data/reference_truth_v2.csv
+├── data/                     # synthetic pilot, its split, LMS reference truth
+├── docs/                     # weekly assignment specifications (.docx)
+└── archive/                  # Week 1 and Week 2 outputs
 ```

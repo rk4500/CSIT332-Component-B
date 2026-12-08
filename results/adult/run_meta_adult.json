@@ -1,0 +1,96 @@
+{
+  "dataset_id": "adult",
+  "elapsed_seconds": 470.0,
+  "n_jobs": 9,
+  "os": "Linux-6.14.0-24-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "python": "3.11.16",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "data_csv": "external_repos/group1/data/adult_clean.csv",
+  "split_file": "committed_splits/group1/adult_split.json",
+  "actual_md5": "3c71bea73676ab941bdbd2c0193bc291",
+  "expected_md5": "3c71bea73676ab941bdbd2c0193bc291",
+  "md5_match": true,
+  "n_rows": 48842,
+  "n_features": 96,
+  "n_pool": 34189,
+  "n_test": 14653,
+  "n_test_eval": 10000,
+  "test_cap_seed": 332,
+  "pool_prevalence": 0.239287,
+  "n_asym": 20000,
+  "surviving_n_sub": [
+    50,
+    100,
+    200,
+    500,
+    1000,
+    2000
+  ],
+  "skipped_cells": [],
+  "results_rows": 81600,
+  "best_by_size": [
+    {
+      "n_sub": "50",
+      "best": "rf",
+      "best_auc": 0.801317,
+      "runner_up": "logreg",
+      "runner_up_auc": 0.766687,
+      "gap": 0.03463
+    },
+    {
+      "n_sub": "100",
+      "best": "rf",
+      "best_auc": 0.825188,
+      "runner_up": "logreg",
+      "runner_up_auc": 0.795731,
+      "gap": 0.029457
+    },
+    {
+      "n_sub": "200",
+      "best": "rf",
+      "best_auc": 0.84766,
+      "runner_up": "logreg",
+      "runner_up_auc": 0.816324,
+      "gap": 0.031336
+    },
+    {
+      "n_sub": "500",
+      "best": "rf",
+      "best_auc": 0.867301,
+      "runner_up": "logreg",
+      "runner_up_auc": 0.857946,
+      "gap": 0.009355
+    },
+    {
+      "n_sub": "1000",
+      "best": "rf",
+      "best_auc": 0.87717,
+      "runner_up": "logreg",
+      "runner_up_auc": 0.874216,
+      "gap": 0.002954
+    },
+    {
+      "n_sub": "2000",
+      "best": "gb",
+      "best_auc": 0.886615,
+      "runner_up": "rf",
+      "runner_up_auc": 0.886429,
+      "gap": 0.000186
+    },
+    {
+      "n_sub": "asymptotic",
+      "best": "gb",
+      "best_auc": 0.922985,
+      "runner_up": "logreg",
+      "runner_up_auc": 0.903035,
+      "gap": 0.01995
+    }
+  ]
+}
