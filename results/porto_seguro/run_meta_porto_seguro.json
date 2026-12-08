@@ -1,0 +1,93 @@
+{
+  "dataset_id": "porto_seguro",
+  "elapsed_seconds": 465.02,
+  "n_jobs": 10,
+  "os": "Linux-6.14.0-24-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "python": "3.11.16",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "data_csv": "/mnt/ssd/ml/group5/external_repos/group1/data/porto_seguro_clean.csv",
+  "split_file": "/mnt/ssd/ml/group5/external_repos/committed_splits/group1/porto_seguro_split.json",
+  "actual_md5": "91d06849ae1e29ce3be9d5be60e714c6",
+  "expected_md5": "91d06849ae1e29ce3be9d5be60e714c6",
+  "md5_match": true,
+  "n_rows": 595212,
+  "n_features": 119,
+  "n_pool": 416648,
+  "n_test": 178564,
+  "n_test_eval": 10000,
+  "test_cap_seed": 332,
+  "pool_prevalence": 0.036448,
+  "n_asym": 20000,
+  "surviving_n_sub": [
+    200,
+    500,
+    1000,
+    2000
+  ],
+  "skipped_cells": [
+    {
+      "dataset_id": "porto_seguro",
+      "n_sub": 50,
+      "expected_positives": 2,
+      "pool_prevalence": 0.036448,
+      "reason": "expected positives round(50 * 0.036448) = 2 < 5"
+    },
+    {
+      "dataset_id": "porto_seguro",
+      "n_sub": 100,
+      "expected_positives": 4,
+      "pool_prevalence": 0.036448,
+      "reason": "expected positives round(100 * 0.036448) = 4 < 5"
+    }
+  ],
+  "results_rows": 44400,
+  "best_by_size": [
+    {
+      "n_sub": "200",
+      "best": "rf",
+      "best_auc": 0.531519,
+      "runner_up": "svm",
+      "runner_up_auc": 0.522476,
+      "gap": 0.009043
+    },
+    {
+      "n_sub": "500",
+      "best": "rf",
+      "best_auc": 0.536678,
+      "runner_up": "svm",
+      "runner_up_auc": 0.525201,
+      "gap": 0.011477
+    },
+    {
+      "n_sub": "1000",
+      "best": "rf",
+      "best_auc": 0.545377,
+      "runner_up": "svm",
+      "runner_up_auc": 0.532229,
+      "gap": 0.013148
+    },
+    {
+      "n_sub": "2000",
+      "best": "rf",
+      "best_auc": 0.552257,
+      "runner_up": "svm",
+      "runner_up_auc": 0.537491,
+      "gap": 0.014766
+    },
+    {
+      "n_sub": "asymptotic",
+      "best": "logreg",
+      "best_auc": 0.577697,
+      "runner_up": "rf",
+      "runner_up_auc": 0.568571,
+      "gap": 0.009127
+    }
+  ]
+}
