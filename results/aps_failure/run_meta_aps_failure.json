@@ -1,0 +1,91 @@
+{
+  "dataset_id": "aps_failure",
+  "elapsed_seconds": 398.17,
+  "n_jobs": 10,
+  "os": "Linux-6.14.0-24-generic-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "processor": "x86_64",
+  "python": "3.11.16",
+  "versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit-learn": "1.9.1",
+    "joblib": "1.6.0"
+  },
+  "data_csv": "/mnt/ssd/ml/group5/external_repos/group1/data/aps_failure_clean.csv",
+  "split_file": "/mnt/ssd/ml/group5/external_repos/committed_splits/group1/aps_failure_split.json",
+  "actual_md5": "92cea7370d2c00c801d5c5291aa234bb",
+  "expected_md5": "92cea7370d2c00c801d5c5291aa234bb",
+  "md5_match": true,
+  "n_rows": 76000,
+  "n_features": 159,
+  "n_pool": 53200,
+  "n_test": 22800,
+  "n_test_eval": 10000,
+  "test_cap_seed": 332,
+  "pool_prevalence": 0.018102,
+  "n_asym": 20000,
+  "surviving_n_sub": [
+    500,
+    1000,
+    2000
+  ],
+  "skipped_cells": [
+    {
+      "dataset_id": "aps_failure",
+      "n_sub": 50,
+      "expected_positives": 1,
+      "pool_prevalence": 0.018102,
+      "reason": "expected positives round(50 * 0.018102) = 1 < 5"
+    },
+    {
+      "dataset_id": "aps_failure",
+      "n_sub": 100,
+      "expected_positives": 2,
+      "pool_prevalence": 0.018102,
+      "reason": "expected positives round(100 * 0.018102) = 2 < 5"
+    },
+    {
+      "dataset_id": "aps_failure",
+      "n_sub": 200,
+      "expected_positives": 4,
+      "pool_prevalence": 0.018102,
+      "reason": "expected positives round(200 * 0.018102) = 4 < 5"
+    }
+  ],
+  "results_rows": 25800,
+  "best_by_size": [
+    {
+      "n_sub": "500",
+      "best": "rf",
+      "best_auc": 0.96596,
+      "runner_up": "svm",
+      "runner_up_auc": 0.964792,
+      "gap": 0.001168
+    },
+    {
+      "n_sub": "1000",
+      "best": "rf",
+      "best_auc": 0.970743,
+      "runner_up": "svm",
+      "runner_up_auc": 0.968312,
+      "gap": 0.002431
+    },
+    {
+      "n_sub": "2000",
+      "best": "gb",
+      "best_auc": 0.97477,
+      "runner_up": "rf",
+      "runner_up_auc": 0.974685,
+      "gap": 8.4e-05
+    },
+    {
+      "n_sub": "asymptotic",
+      "best": "gb",
+      "best_auc": 0.98434,
+      "runner_up": "rf",
+      "runner_up_auc": 0.981619,
+      "gap": 0.002721
+    }
+  ]
+}
