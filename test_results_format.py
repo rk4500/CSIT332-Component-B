@@ -30,6 +30,9 @@ EXPECTED_TRUTH_COLUMNS = ["dataset_id", "classifier_id", "n_sub", "true_auc"]
 EXPECTED_STABILITY_COLUMNS = ["classifier_id", "mean", "std", "range", "n_fits"]
 ALL_N_SUB = [50, 100, 200, 500, 1000, 2000]
 EXPECTED_CLASSIFIERS = {"logreg", "knn", "dtree", "svm", "rf", "gb"}
+# roc_auc_score can land one float ULP outside [0, 1] on a perfectly separated
+# fold (e.g. 1.0000000000000002), so the range check allows rounding error.
+AUC_TOL = 1e-9
 
 
 def check_results(path: Path, dataset_id: str, surviving_n_sub: list[int]) -> list[str]:
@@ -43,7 +46,7 @@ def check_results(path: Path, dataset_id: str, surviving_n_sub: list[int]) -> li
     if df.isna().any().any():
         failures.append("results contains missing values")
 
-    if not df["auc"].between(0, 1).all():
+    if not df["auc"].between(-AUC_TOL, 1 + AUC_TOL).all():
         failures.append("some auc values fall outside [0, 1]")
 
     if (df["dataset_id"] != dataset_id).any():
@@ -125,7 +128,7 @@ def check_truth(path: Path, dataset_id: str, surviving_n_sub: list[int]) -> tupl
 
     if df.isna().any().any():
         failures.append("truth contains missing values")
-    if not df["true_auc"].between(0, 1).all():
+    if not df["true_auc"].between(-AUC_TOL, 1 + AUC_TOL).all():
         failures.append("some true_auc values fall outside [0, 1]")
     if (df["dataset_id"] != dataset_id).any():
         failures.append(f"truth dataset_id must be '{dataset_id}' throughout")
@@ -155,7 +158,7 @@ def check_stability(path: Path) -> list[str]:
         failures.append("stability must have 1 row per classifier (6 rows)")
     if not (df["n_fits"] == 10).all():
         failures.append("stability n_fits must be 10 for all classifiers")
-    if not df["mean"].between(0, 1).all() or (df["std"] < 0).any() or (df["range"] < 0).any():
+    if not df["mean"].between(-AUC_TOL, 1 + AUC_TOL).all() or (df["std"] < 0).any() or (df["range"] < 0).any():
         failures.append("stability contains invalid mean/std/range values")
     return failures
 

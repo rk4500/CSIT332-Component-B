@@ -3,3 +3,4 @@ __pycache__/
 external_repos/
 prepared_data/
 *.log
+external/

@@ -1,0 +1,15 @@
+dataset_id,source,prep_cmd,clean_csv,split_file,manifest_md5,md5_rule,prevalence,skipped_n_sub
+synthetic_pilot,local,,data/synthetic_pilot.csv,data/split_indices.csv,,raw,0.199,
+magic_gamma,group7,cd scripts && python prepare_magic_gamma.py ../out,out/prepared/magic_gamma.csv,splits/magic_gamma_split.csv,29cc560f9ee144872fbede691ee3e50c,raw,0.352,
+credit_default,group7,cd scripts && python prepare_credit_default.py ../out,out/prepared/credit_default.csv,splits/credit_default_split.csv,2bc02c1bb1ebff8f741e933237ec436a,raw,0.221,
+online_shoppers,group7,cd scripts && python prepare_online_shoppers.py ../out,out/prepared/online_shoppers.csv,splits/online_shoppers_split.csv,6d31cb99937002a6f32173f8a06df2ff,raw,0.155,
+adult,group1,python prep/prepare_adult.py,data/adult_clean.csv,data/adult_split.json,f4d5087d824677a47d3d509406535c18,crlf,0.239,
+bank_marketing,group1,python prep/prepare_bank_marketing.py,data/bank_marketing_clean.csv,data/bank_marketing_split.json,fabc72804f2106f14a7248124b9e0581,crlf,0.117,
+covertype,group1,python prep/prepare_covertype.py,data/covertype_clean.csv,data/covertype_split.json,228ed09df4a8f096db445be7f36ce118,crlf,0.488,
+diabetes130,group1,python prep/prepare_diabetes130.py,data/diabetes130_clean.csv,data/diabetes130_split.json,ae483b2dbbd34bd9642993f850b8ad5d,crlf,0.112,
+kick,group1,python prep/prepare_kick.py,data/kick_clean.csv,data/kick_split.json,f0ee2dd5c64ad6b87bdebb3f55fc7c57,crlf,0.123,
+porto_seguro,group1,python prep/prepare_porto_seguro.py,data/porto_seguro_clean.csv,data/porto_seguro_split.json,c94546b902939de1c6dfbcd40db82ff4,crlf,0.036,50 100
+aps_failure,group1,python prep/prepare_aps_failure.py,data/aps_failure_clean.csv,data/aps_failure_split.json,8562e1b048e48aeb65d559684b8cfbab,crlf,0.018,50 100 200
+miniboone,group1,python prep/prepare_miniboone.py,data/miniboone_clean.csv,data/miniboone_split.json,0e32597dca9a0bb46f2e8fcdb5ce7fb2,crlf,0.282,
+nomao,group1,python prep/prepare_nomao.py,data/nomao_clean.csv,data/nomao_split.json,73a09b8fdbf41fde3f52b60058b7edf7,crlf,0.286,
+higgs,group1,python prep/prepare_higgs.py,data/higgs_clean.csv,data/higgs_split.json,af8f0e053fb649dfb25ae6c4b155a7cf,crlf,0.470,

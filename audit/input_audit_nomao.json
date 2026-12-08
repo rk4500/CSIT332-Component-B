@@ -1,0 +1,14 @@
+{
+  "dataset_id": "nomao",
+  "source": "group1",
+  "manifest_md5": "73a09b8fdbf41fde3f52b60058b7edf7",
+  "md5_rule": "crlf",
+  "regenerated_md5_lf": "a24ac9c22d1e7f5dce7593339e8f9d54",
+  "regenerated_md5_crlf": "73a09b8fdbf41fde3f52b60058b7edf7",
+  "md5_match": true,
+  "md5_compared_as": "LF->CRLF normalised",
+  "n_pool": 24125,
+  "n_test": 10340,
+  "split_match": true,
+  "split_note": "pool_idx and test_idx identical"
+}

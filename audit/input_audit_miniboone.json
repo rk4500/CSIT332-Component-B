@@ -1,0 +1,14 @@
+{
+  "dataset_id": "miniboone",
+  "source": "group1",
+  "manifest_md5": "0e32597dca9a0bb46f2e8fcdb5ce7fb2",
+  "md5_rule": "crlf",
+  "regenerated_md5_lf": "e4dd12a58813e66363e27434c7ee167d",
+  "regenerated_md5_crlf": "0e32597dca9a0bb46f2e8fcdb5ce7fb2",
+  "md5_match": true,
+  "md5_compared_as": "LF->CRLF normalised",
+  "n_pool": 90717,
+  "n_test": 38879,
+  "split_match": true,
+  "split_note": "pool_idx and test_idx identical"
+}

@@ -1,0 +1,14 @@
+{
+  "dataset_id": "bank_marketing",
+  "source": "group1",
+  "manifest_md5": "fabc72804f2106f14a7248124b9e0581",
+  "md5_rule": "crlf",
+  "regenerated_md5_lf": "5ab568a561c5e2779276de39052d27f1",
+  "regenerated_md5_crlf": "fabc72804f2106f14a7248124b9e0581",
+  "md5_match": true,
+  "md5_compared_as": "LF->CRLF normalised",
+  "n_pool": 31647,
+  "n_test": 13564,
+  "split_match": true,
+  "split_note": "pool_idx and test_idx identical"
+}

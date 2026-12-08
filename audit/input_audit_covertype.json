@@ -1,0 +1,14 @@
+{
+  "dataset_id": "covertype",
+  "source": "group1",
+  "manifest_md5": "228ed09df4a8f096db445be7f36ce118",
+  "md5_rule": "crlf",
+  "regenerated_md5_lf": "55a900eaf85c13f0c9ff908428aaa222",
+  "regenerated_md5_crlf": "228ed09df4a8f096db445be7f36ce118",
+  "md5_match": true,
+  "md5_compared_as": "LF->CRLF normalised",
+  "n_pool": 406708,
+  "n_test": 174304,
+  "split_match": true,
+  "split_note": "pool_idx and test_idx identical"
+}

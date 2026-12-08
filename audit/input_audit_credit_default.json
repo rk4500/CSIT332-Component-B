@@ -1,0 +1,14 @@
+{
+  "dataset_id": "credit_default",
+  "source": "group7",
+  "manifest_md5": "2bc02c1bb1ebff8f741e933237ec436a",
+  "md5_rule": "raw",
+  "regenerated_md5_lf": "2bc02c1bb1ebff8f741e933237ec436a",
+  "regenerated_md5_crlf": null,
+  "md5_match": true,
+  "md5_compared_as": "raw",
+  "n_pool": 21000,
+  "n_test": 9000,
+  "split_match": true,
+  "split_note": "pool_idx and test_idx identical"
+}

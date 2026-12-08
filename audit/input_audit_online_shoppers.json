@@ -1,0 +1,14 @@
+{
+  "dataset_id": "online_shoppers",
+  "source": "group7",
+  "manifest_md5": "6d31cb99937002a6f32173f8a06df2ff",
+  "md5_rule": "raw",
+  "regenerated_md5_lf": "6d31cb99937002a6f32173f8a06df2ff",
+  "regenerated_md5_crlf": null,
+  "md5_match": true,
+  "md5_compared_as": "raw",
+  "n_pool": 8631,
+  "n_test": 3699,
+  "split_match": true,
+  "split_note": "pool_idx and test_idx identical"
+}

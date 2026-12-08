@@ -1,0 +1,14 @@
+{
+  "dataset_id": "aps_failure",
+  "source": "group1",
+  "manifest_md5": "8562e1b048e48aeb65d559684b8cfbab",
+  "md5_rule": "crlf",
+  "regenerated_md5_lf": "92cea7370d2c00c801d5c5291aa234bb",
+  "regenerated_md5_crlf": "8562e1b048e48aeb65d559684b8cfbab",
+  "md5_match": true,
+  "md5_compared_as": "LF->CRLF normalised",
+  "n_pool": 53200,
+  "n_test": 22800,
+  "split_match": true,
+  "split_note": "pool_idx and test_idx identical"
+}

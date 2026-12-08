@@ -1,0 +1,14 @@
+{
+  "dataset_id": "magic_gamma",
+  "source": "group7",
+  "manifest_md5": "29cc560f9ee144872fbede691ee3e50c",
+  "md5_rule": "raw",
+  "regenerated_md5_lf": "29cc560f9ee144872fbede691ee3e50c",
+  "regenerated_md5_crlf": null,
+  "md5_match": true,
+  "md5_compared_as": "raw",
+  "n_pool": 13314,
+  "n_test": 5706,
+  "split_match": true,
+  "split_note": "pool_idx and test_idx identical"
+}

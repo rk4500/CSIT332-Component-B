@@ -1,0 +1,14 @@
+{
+  "dataset_id": "kick",
+  "source": "group1",
+  "manifest_md5": "f0ee2dd5c64ad6b87bdebb3f55fc7c57",
+  "md5_rule": "crlf",
+  "regenerated_md5_lf": "218409f6fedd1f549b96300fa5ad4640",
+  "regenerated_md5_crlf": "f0ee2dd5c64ad6b87bdebb3f55fc7c57",
+  "md5_match": true,
+  "md5_compared_as": "LF->CRLF normalised",
+  "n_pool": 51088,
+  "n_test": 21895,
+  "split_match": true,
+  "split_note": "pool_idx and test_idx identical"
+}

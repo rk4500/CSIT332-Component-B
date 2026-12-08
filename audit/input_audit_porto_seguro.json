@@ -1,0 +1,14 @@
+{
+  "dataset_id": "porto_seguro",
+  "source": "group1",
+  "manifest_md5": "c94546b902939de1c6dfbcd40db82ff4",
+  "md5_rule": "crlf",
+  "regenerated_md5_lf": "91d06849ae1e29ce3be9d5be60e714c6",
+  "regenerated_md5_crlf": "c94546b902939de1c6dfbcd40db82ff4",
+  "md5_match": true,
+  "md5_compared_as": "LF->CRLF normalised",
+  "n_pool": 416648,
+  "n_test": 178564,
+  "split_match": true,
+  "split_note": "pool_idx and test_idx identical"
+}

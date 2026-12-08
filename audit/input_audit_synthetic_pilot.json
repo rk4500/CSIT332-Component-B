@@ -1,0 +1,14 @@
+{
+  "dataset_id": "synthetic_pilot",
+  "source": "local",
+  "manifest_md5": "",
+  "md5_rule": "raw",
+  "regenerated_md5_lf": "8b76898023d53f0a8d44dd9b1a6c8fd3",
+  "regenerated_md5_crlf": null,
+  "md5_match": true,
+  "md5_compared_as": "no manifest (local dataset)",
+  "n_pool": 14000,
+  "n_test": 6000,
+  "split_match": true,
+  "split_note": "regenerated split not checked"
+}
