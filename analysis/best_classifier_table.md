@@ -24,3 +24,5 @@ with its margin over the runner-up in brackets. `—` = cell skipped
 Not counted, n = 100 skipped for low prevalence: porto_seguro, aps_failure.
 
 Restricted to datasets whose asymptotic winner leads by at least 0.005 AUC (the truth arm's tolerance), the best classifier at n = 100 differs on **6 of 7** (credit_default, online_shoppers, adult, bank_marketing, kick, higgs). Asymptotic near-ties (lead < 0.005): magic_gamma, diabetes130, miniboone, nomao.
+
+Requiring both the n = 100 winner and the asymptotic winner to lead by at least 0.005, it differs on **4 of 5** (credit_default, online_shoppers, adult, bank_marketing; same winner: covertype).

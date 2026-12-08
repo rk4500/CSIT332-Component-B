@@ -68,9 +68,17 @@ Not counted, n = 100 skipped for low prevalence: porto_seguro, aps_failure.
 
 Restricted to datasets whose asymptotic winner leads by at least 0.005 AUC (the truth arm's tolerance), the best classifier at n = 100 differs on **6 of 7** (credit_default, online_shoppers, adult, bank_marketing, kick, higgs). Asymptotic near-ties (lead < 0.005): magic_gamma, diabetes130, miniboone, nomao.
 
+Requiring both the n = 100 winner and the asymptotic winner to lead by at least 0.005, it differs on **4 of 5** (credit_default, online_shoppers, adult, bank_marketing; same winner: covertype).
+
 ### Reading it
 
 - **The crossover from the synthetic pilot holds on real data.** At n = 100 the best classifier is `rf` on 10 of 11 datasets (`svm` on bank_marketing). With abundant data it is `gb` on 10 of 13. Only covertype keeps the same winner (`rf`) from n = 50 to asymptotic.
-- **The count is 10 of 11** (porto_seguro and aps_failure have no n = 100 cell). Some of those are asymptotic near-ties, where `gb` leads by less than the truth arm's 0.005 tolerance (magic_gamma, diabetes130, miniboone, nomao). Leaving those out, the winner still changes on **6 of 7**. The result does not depend on near-ties.
+- **The count is 10 of 11** (porto_seguro and aps_failure have no n = 100 cell). Some winners lead by less than the truth arm's 0.005 tolerance. Dropping asymptotic near-ties (magic_gamma, diabetes130, miniboone, nomao) leaves **6 of 7**. Also dropping n = 100 near-ties (kick, higgs) leaves **4 of 5**; the one dataset with the same clear winner at both ends is covertype. However strictly near-ties are filtered, the small-sample winner is usually not the population winner.
 - **The switch comes late.** Of the 10 datasets that end on `gb`, five have `gb` on top by n = 2000 (higgs from n = 200, nomao from 1000, online_shoppers, adult and aps_failure at 2000); on the other five (magic_gamma, credit_default, bank_marketing, diabetes130, kick) `rf` still leads at n = 2000, the largest size studied. A study with a few hundred or even a couple of thousand samples will usually find `rf` ahead and conclude `rf` is better, when on that population `gb` is.
 - **Low prevalence:** porto_seguro is the one dataset where the asymptotic winner is `logreg`, ahead by 0.009, while `rf` leads at every surviving small size.
+
+## 4. Hand-over check
+
+**Checked from a fresh clone** (8 December 2026, on `nano`, new clone of this repository with an empty `external/`): `./run_dataset.sh synthetic_pilot` and `./run_dataset.sh online_shoppers` (which cloned Group 7's repository itself) reproduced the committed `results_*`, `truth_*` and `stability_*` files byte for byte (`cmp`), and `STAGES="prep verify" ./run_dataset.sh nomao` cloned Group 1's repository, rebuilt the CSV and matched the manifest MD5 under the CRLF rule. The OpenML download cache on the server was already warm.
+
+README.md lists one command per dataset, the setup from `requirements.txt`, and the machine and run time for every dataset.

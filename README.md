@@ -115,6 +115,8 @@ After all datasets have run, the cross-dataset table (best classifier per sample
 python scripts/best_classifier_table.py   # -> analysis/best_classifier_table.md, analysis/best_classifier_by_size.csv
 ```
 
+**Checked from a fresh clone** (8 December 2026, on `nano`, new clone of this repository with an empty `external/`): `./run_dataset.sh synthetic_pilot` and `./run_dataset.sh online_shoppers` (which cloned Group 7's repository itself) reproduced the committed `results_*`, `truth_*` and `stability_*` files byte for byte (`cmp`), and `STAGES="prep verify" ./run_dataset.sh nomao` cloned Group 1's repository, rebuilt the CSV and matched the manifest MD5 under the CRLF rule. The OpenML download cache on the server was already warm.
+
 `scripts/run_week4_batch.sh` is the batch driver used on the server for Week 4 (prep of six datasets in parallel, then the pipeline three at a time).
 
 ### Note on Group 1's MD5s
@@ -123,12 +125,12 @@ Group 1 produced `manifest.csv` on Windows, where the CSVs are written with CRLF
 
 ## Run Times
 
-All runs on the college server `nano`: 32-core Intel Xeon w5-2465X, Ubuntu 24.04.3 LTS, Python 3.11.16, packages exactly as in `requirements.txt`. "Run" is `elapsed_seconds` from `results/<id>/run_meta_<id>.json` (pipeline only, all sample sizes, three protocols, truth arm, 10 asymptotic fits). Runs shared the machine: Week 3 ran two datasets at once with `n_jobs=9` each; Week 4 ran three at once with `n_jobs=10` each, so a dataset run alone would be somewhat faster. "Prep" is Component A's preparation script on the same machine (OpenML download included where the `openml` cache was cold).
+All runs on the college server `nano`: 32-core Intel Xeon w5-2465X, Ubuntu 24.04.3 LTS, Python 3.11.16, packages exactly as in `requirements.txt`. "Run" is `elapsed_seconds` from `results/<id>/run_meta_<id>.json` (pipeline only, all sample sizes, three protocols, truth arm, 10 asymptotic fits). Runs shared the machine: in Week 3, credit_default, bank_marketing, adult, covertype, diabetes130 and kick ran in pairs with `n_jobs=9` each (how the pilot and magic_gamma were scheduled was not recorded); Week 4 ran three at once with `n_jobs=10` each, so a dataset run alone would be somewhat faster. "Prep" is Component A's preparation script on the same machine (OpenML download included where the `openml` cache was cold).
 
 | dataset_id | Rows | Features | n_jobs | Concurrent runs | Prep (s) | Run (s) | Week |
 |---|---:|---:|---:|---:|---:|---:|---|
 | `synthetic_pilot` | 20,000 | 10 | 18 | — | — | 171 | 3 |
-| `magic_gamma` | 19,020 | 10 | 9 | 2 | — | 257 | 3 |
+| `magic_gamma` | 19,020 | 10 | 9 | — | — | 257 | 3 |
 | `credit_default` | 30,000 | 30 | 9 | 2 | — | 394 | 3 |
 | `bank_marketing` | 45,211 | 39 | 9 | 2 | — | 385 | 3 |
 | `adult` | 48,842 | 96 | 9 | 2 | — | 470 | 3 |

@@ -109,6 +109,16 @@ def main() -> None:
         f"**{len(clear_differ)} of {len(clear)}** ({', '.join(clear_differ) or 'none'}). "
         f"Asymptotic near-ties (lead < {TIE_TOL}): {', '.join(ties) or 'none'}.",
     ]
+    # Strictest version: both winners clear of their runner-up by the tolerance.
+    both = [ds for ds in clear if cell(ds, "100")["gap"] >= TIE_TOL]
+    both_differ = [ds for ds in both if ds in differ]
+    summary += [
+        "",
+        f"Requiring both the n = 100 winner and the asymptotic winner to lead by at least "
+        f"{TIE_TOL}, it differs on **{len(both_differ)} of {len(both)}** "
+        f"({', '.join(both_differ) or 'none'}; same winner: "
+        f"{', '.join(d for d in both if d not in differ) or 'none'}).",
+    ]
     text = "\n".join(summary) + "\n"
     (OUT / "best_classifier_table.md").write_text(text)
     print(text)
